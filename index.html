@@ -25,10 +25,38 @@
             margin-top: 8px;
             font-size: 0.95em;
         }
-        .apps {
-            max-width: 600px;
+        .columns {
+            max-width: 1240px;
             margin: 30px auto;
             padding: 0 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .columns { grid-template-columns: minmax(0, 1fr); max-width: 600px; }
+        }
+        .column-title {
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        .column-title small {
+            margin-left: 10px;
+            color: #888;
+            font-size: 0.75em;
+            font-weight: normal;
+            letter-spacing: 0;
+        }
+        .app-icon.mystery {
+            background: linear-gradient(135deg, #2a2a4a, #1a1a2e);
+            border: 2px dashed #555;
+            color: #888;
+            font-size: 1.4em;
+            font-weight: bold;
         }
         .app-card {
             background: #1a1a2e;
@@ -119,7 +147,9 @@
         <p>Mobile Apps & Games</p>
     </header>
 
-    <div class="apps">
+    <div class="columns">
+    <section class="apps">
+        <h2 class="column-title">iOSアプリ</h2>
         <div class="app-card">
             <div class="app-icon"><img src="kotoba-gacha-icon.png?v=2" alt="恥ずかしい言葉言わせないで！"></div>
             <div class="app-info">
@@ -214,6 +244,18 @@
                 </div>
             </div>
         </div>
+    </section>
+
+    <section class="apps">
+        <h2 class="column-title">Webゲーム<small>ChatGPT Astra 6.3で制作</small></h2>
+        <div class="app-card">
+            <div class="app-icon mystery">？？？</div>
+            <div class="app-info">
+                <h2>？？？ <span class="badge dev">Coming Soon</span></h2>
+                <p>ブラウザで遊べる新作ゲームを準備中です。</p>
+            </div>
+        </div>
+    </section>
     </div>
 
     <footer>
